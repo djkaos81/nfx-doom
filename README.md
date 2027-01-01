@@ -13,12 +13,14 @@ Download the WAD Cartridge Builder for Windows, macOS or Linux from this reposit
 ## Put it on the cartridge
 **Requires OpenFirmware, tested with 1.3.0.91 (Beta 6).** It does not run on the N8 Pro.
 1. Back up your OpenFirmware card, above all `EDFC/`.
-2. Copy the cartridge file you made anywhere on the card. Don't rename it afterwards: its saved games belong to its name.
-3. Copy `sd-card/EDFC/MAPS/173.RBF` from here into `EDFC/MAPS/` on the card. This file, the table and `maprout.py` are also in `NFX-Doom-1.0-sd-card.zip` on the releases page.
-4. With OpenFirmware 1.3.0.91 and its own table, copy `sd-card/EDFC/MAPROUT.BIN` over the one in `EDFC/`. With any other version, or if you added mappers yourself, keep your table and run `python3 maprout.py MAPROUT.BIN NEW.BIN`, then put NEW.BIN in its place under the name MAPROUT.BIN.
-5. Eject the card properly, and switch the console off before you change cards.
+2. Download `NFX-Doom-1.0-sd-card.zip` from the releases page, unpack it and drag everything in it onto the root of the card, where `EDFC` already is. Say yes to merging the folders and to replacing `MAPROUT.BIN`. The folder `sd-card/` here has the same two files for the cartridge.
+   - **On a Mac**, Finder can replace the whole folder `EDFC` instead of adding to it. Choose Merge, never Replace. If it does not offer Merge, copy the files inside `EDFC` one by one.
+3. Copy the cartridge file you made anywhere on the card. Don't rename it afterwards: its saved games belong to its name.
+4. Eject the card properly, and switch the console off before you change cards.
 
-An update of OpenFirmware replaces `EDFC/MAPROUT.BIN`. Do step 4 again after it. To undo everything, put your backup of MAPROUT.BIN back.
+**Another version of OpenFirmware:** my `MAPROUT.BIN` is the table of 1.3.0.91 with six places added. It also fits the tables of 1.3.0 Beta 5 and Beta 7, which I compared but did not try. With any other version, or if you added mappers yourself, keep your table and run `python3 maprout.py MAPROUT.BIN NEW.BIN`, then put NEW.BIN in its place under the name MAPROUT.BIN.
+
+An update of OpenFirmware replaces `EDFC/MAPROUT.BIN`: do step 2 again after it. If the menu says "RBF fragmented on the SD", copy the card to a computer, format it as OpenFirmware's instructions say, and copy `EDFC` back first. To undo everything, put your backup of `MAPROUT.BIN` back.
 
 The music comes from the cartridge. An unmodified NES does not connect that sound: it needs the well-known expansion audio change. Without it, choose NES ONLY under SOUND in the title menu.
 
