@@ -7,6 +7,9 @@ Directed and tested by djkaos81. Code, art, music and texts were made with Claud
 
 > **Warning, before you play:** the game has flashing light. Firing the pistol without a break lights up to three quarters of the screen two to three times a second. Hits turn the whole picture red for a moment, some rooms flicker, and close fireballs fill the screen with bright red. If you or somebody in your family has epilepsy, ask a doctor first. Stop at once if you feel dizzy or see strangely.
 
+## Screenshots
+<img width="500" alt="NES-colors_title-menu" src="https://github.com/user-attachments/assets/0add0f89-dcf4-47b7-8bc0-ea930dbb4dd6" /> <img width="500" alt="NES-colors_E1M1-hangar" src="https://github.com/user-attachments/assets/600d2772-e035-412c-9421-10e817ececf3" />
+
 ## Make the cartridge file
 Download the WAD Cartridge Builder for Windows, macOS or Linux from this repository's releases, unpack it, start it and choose your `DOOM1.WAD`. How it works, controls for saving, known limits: [builder/README.md](builder/README.md). The macOS builder was never started on a Mac.
 
