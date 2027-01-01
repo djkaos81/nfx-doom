@@ -1,0 +1,27 @@
+# What the builder makes, and from what
+Every part of the cartridge file that comes from the game is made on the player's computer, from the player's `DOOM1.WAD`. The builder holds the way to do it and my own settings.
+
+| In the cartridge file | Made from (in the player's WAD) | How | My settings kept in the builder |
+|---|---|---|---|
+| Nine maps: walls, areas, heights, doors, lifts | the map lumps of E1M1 to E1M9 | converted, cut into parts of 128 units, packed | none |
+| What can be seen from where (exact, for each area) | the same maps | calculated anew | none |
+| Rules' data: places of monsters and things, triggers, ways for shots and sounds | the same maps | calculated anew | which lying things share a group, on E1M2, 3, 6, 7 (one small number for each thing) |
+| Wall pictures, recolored for the NES; door pictures with more contrast; strips in the colors of the keys | wall textures | made smaller, each dot gets a level of light and one of a few hues, then NES colors; doors get four levels of light, the same four for all | up to four hues for each texture; one color table for each map (16 hues in 32 levels: which mix of two NES colors); up to three entries of that table for the key strips; its place in picture memory |
+| Floors, skies, liquids | flats and the sky picture | the same | the same |
+| Monsters, things, weapons, bursts, redrawn for the NES | sprites | made smaller, up to 15 shades for each kind, a black line drawn around living monsters, cut into tiles, like tiles shared | the shades of each kind; which kinds share a palette; a shift by a few rows for each figure; pairs of tiles that may be taken as one |
+| Status bar, numbers, face, menu, last page | the pictures of the same name | made smaller, reduced to the NES' colors | the colors of the status bar's palettes (one list for all maps) |
+| Title picture, map of the episode with its lettering and marks | TITLEPIC, WIMAP0 and the pictures of the letters | made smaller, every 16 x 16 dots get the best of four palettes, then small dots of its colors | the palettes; on the map, which palettes the eight buildings may take, and the places of the nine levels |
+| Switches | wall textures of the same name | what stands out on the plate (lamp, lever, button) is cut out of the picture, made smaller and put at its own size on the wall behind it | for each lamp, lever or button where to look for it, its place and size on the plate, and whether it shines when pressed; a few color limits that tell it from the plate |
+| Which wall pictures are ready for which place and direction | the same maps | calculated anew: what an eye sees from every point of a grid of 64 units | which of the chip's 16 picture places each piece of wall, floor and ceiling uses: one number from 0 to 15 for each piece, 491 to 1,891 for a map, 10,783 together, the outcome of my own search of about 45 minutes. The pieces themselves and their order come from the player's file, and so do the squares and directions where a place holds another picture |
+| Letters | none: my own | | |
+| Twelve pieces of music, arranged for 16 voices | the MUS lumps D_E1M1 to D_E1M9, D_INTER, D_INTRO, D_VICTOR | the notes are read from the player's file; my tools give them to my instruments and shorten what the cartridge cannot play | instrument, loudness and number of voices for each channel, loudness of each drum. No note |
+| The same pieces for the console's own five channels | the same lumps | my tools give the notes to the five channels | which part sounds on which channel, bar by bar, and its loudness. No note |
+| 34 recorded sound effects | the DS lumps | fitted into short waveforms of the cartridge's voices | for each sound: number of streams, strength of noise, and how much weight the smoothness has |
+| The same effects for the console's own channels | the DS lumps | for every picture the setting of two channels that comes nearest | for each sound: one of four ways to compare, and how strongly it is driven |
+| Game program, drawing program, sound player, loader | none: my own source, translated on the spot | cc65's tools | |
+
+`app/choices/` holds these settings. They were found once by long searches; keeping them saves several minutes and makes every computer give the same, tested file. `leakcheck.py` with the WAD finds no piece of 24 equal bytes of it in this tree.
+
+Instruments and drums hold nothing of the game: single notes of a free sound font and CC0 drum recordings, fitted into waveforms of 32 values. The settings for each piece (instruments, loudness for each channel and drum, no note) are in `app/choices/music.json`, the drums in `app/choices/drums.json`, their loudness in `app/parts/sound/a4/wad/drums.json`. `app/choices/nes-voices.json` says how the console's own channels sound (measured from a model of the console), `app/parts/sound/a5/nes/drums.json` holds six short drum samples made from the same free recordings. The waveform "opening" in E1M1 is the first one of my Distortion Guitar.
+
+The cartridge file it makes was played on an original NES into the third map (E1M3), and a saved game loaded correctly there after the power had been off (30 December 2026). Everything else was tested in emulators only. The finished packages for Linux and Windows were run in empty or emulated systems and gave the same file; no real Windows computer was used, and the packages for macOS have never been started.

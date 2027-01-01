@@ -1,0 +1,40 @@
+# NFX Doom
+By djkaos81. Makes an NES cartridge file from **your own copy** of `DOOM1.WAD`, the free shareware version 1.9. The file runs on an original NES with an **original EverDrive N8** and my chip NX-FPS, or in my emulator.
+
+Directed and tested by djkaos81. Code, art, music and texts were made with Claude, an AI by Anthropic.
+
+**There is no game data here**, and I do not offer a finished cartridge file. The file you make holds data from your WAD: keep it for yourself, the license of the WAD does not allow to pass it on.
+
+> **Warning, before you play:** the game has flashing light. Firing the pistol without a break lights up to three quarters of the screen two to three times a second. Hits turn the whole picture red for a moment, some rooms flicker, and close fireballs fill the screen with bright red. If you or somebody in your family has epilepsy, ask a doctor first. Stop at once if you feel dizzy or see strangely.
+
+## Make the cartridge file
+Download the WAD Cartridge Builder for Windows, macOS or Linux from this repository's releases, unpack it, start it and choose your `DOOM1.WAD`. How it works, controls for saving, known limits: [builder/README.md](builder/README.md). The macOS builder was never started on a Mac.
+
+## Put it on the cartridge
+**Requires OpenFirmware, tested with 1.3.0.91 (Beta 6).** It does not run on the N8 Pro.
+1. Back up your OpenFirmware card, above all `EDFC/`.
+2. Copy the cartridge file you made anywhere on the card. Don't rename it afterwards: its saved games belong to its name.
+3. Copy `sd-card/EDFC/MAPS/173.RBF` from here into `EDFC/MAPS/` on the card. This file, the table and `maprout.py` are also in `NFX-Doom-1.0-sd-card.zip` on the releases page.
+4. With OpenFirmware 1.3.0.91 and its own table, copy `sd-card/EDFC/MAPROUT.BIN` over the one in `EDFC/`. With any other version, or if you added mappers yourself, keep your table and run `python3 maprout.py MAPROUT.BIN NEW.BIN`, then put NEW.BIN in its place under the name MAPROUT.BIN.
+5. Eject the card properly, and switch the console off before you change cards.
+
+An update of OpenFirmware replaces `EDFC/MAPROUT.BIN`. Do step 4 again after it. To undo everything, put your backup of MAPROUT.BIN back.
+
+The music comes from the cartridge. An unmodified NES does not connect that sound: it needs the well-known expansion audio change. Without it, choose NES ONLY under SOUND in the title menu.
+
+NX-FPS is one of six chips, the NFX NES Enhancement Chip Family. The other five come later in a repository of their own, with eight games of mine. The table holds the places of all six already.
+
+## Without a cartridge
+[MesenCE-NFX](https://github.com/djkaos81/MesenCE-NFX), my independent fork of the emulator MesenCE, knows the chip: for Windows and Linux, and as a core for RetroArch.
+
+## What lies where
+| Place | What | License |
+|---|---|---|
+| `builder/` | the builder, with the program of the game and the tools that made it | GPL-2.0-or-later, [LICENSE](builder/LICENSE) |
+| `chips/nx-fps/` | the complete source of `173.RBF`, with one command that builds it | GPL-3.0-or-later, [LICENSE](chips/nx-fps/LICENSE) |
+| `sd-card/EDFC/` | the chip file and my mapper table, as they go onto the card | GPL-3.0-or-later |
+| `maprout.py` | adds my mappers to your own OpenFirmware table | GPL-3.0-or-later |
+
+The builder and the chip are separate works that lie side by side. Parts of others: [builder/LICENSES-THIRD-PARTY.md](builder/LICENSES-THIRD-PARTY.md) and [builder/SOUND-LICENSES.md](builder/SOUND-LICENSES.md). The chip is built from OpenFirmware for the EverDrive N8.
+
+This is an independent project, not connected with or approved by id Software or its owners, Nintendo, Krikzz or OpenFirmware. Mapper 753 is my own choice and not an official assignment.

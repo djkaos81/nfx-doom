@@ -1,0 +1,124 @@
+--- a/hdl/rtl/n8_top.v
++++ b/hdl/rtl/n8_top.v
+@@ -24,6 +24,7 @@
+ `ifndef N8_RBF_108
+ `ifndef N8_RBF_109
+ `ifndef N8_RBF_110
++`ifndef N8_RBF_173
+ `define N8_RBF_100
+ `define N8_RBF_101
+ `define N8_RBF_102
+@@ -45,6 +46,7 @@
+ `endif
+ `endif
+ `endif
++`endif
+ 
+ // N8_SS: el motor de los save states (ss_motor.v) va en los RBF de juegos (100-106) y en el del FDS (254); no en los del
+ // reproductor NSF (107-109), el de prueba (110) ni el del OS (255). Sin macro de RBF (simulación) va también.
+@@ -731,6 +733,19 @@
+         .ciram_a10(bus_239[1]), .irq(bus_239[0]), .cpu_dout(do_239), .cpu_doe(doe_239), .os_bus(os_bus_239),
+         .os_bus00(os_bus00_239), .os_bus00_4016(os_bus00l_239), .os_bus00_apu(os_bus00w_239) );
+ `endif
++    // NX-FPS (hdl/mapper_m19.v), alone in 173.RBF: it answers whatever number the menu gives.
++    wire [26:0] bus_706; wire side_ex, side_oe;
++    wire [7:0]  do_706, doe_706, ppudo_706, ppudoe_706;
++    assign bus_706[26] = 1'b0;
++    mapper_m19 m706 (
++        .cpu_a(cpu_a), .cpu_d(cpu_d), .romsel_n(cpu_romsel_n), .cpu_rw(cpu_rw), .m2(m2),
++        .ppu_a(ppu_a), .ppu_rd_n(ppu_rd_n), .ppu_wr_n(ppu_wr_n), .ppu_din(ppu_d), .cfg(cfg), .rst(os_mode), .clk(clk),
++        .map_id(mapper_id[7:0]),
++        .prg_a(bus_706[25:17]), .chr_a(bus_706[16:8]), .prg_rom_en(bus_706[7]), .prg_ram_en(bus_706[6]),
++        .prg_wr(bus_706[5]), .chr_en(bus_706[4]), .chr_wr(bus_706[3]), .ciram_en(bus_706[2]),
++        .ciram_a10(bus_706[1]), .irq(bus_706[0]), .cpu_dout(do_706), .cpu_doe(doe_706),
++        .ppu_dout(ppudo_706), .ppu_doe(ppudoe_706),
++        .side_ex(side_ex), .side_oe(side_oe) );
+     reg [26:0] g;
+     always @(*) begin
+         case (mapper_id)
+@@ -843,6 +858,7 @@
+ `ifdef N8_RBF_110
+             8'd239:                            g = bus_239;
+ `endif
++            mapper_id:                           g = bus_706;
+             default:                          g = bus_000;
+         endcase
+     end
+@@ -894,6 +910,7 @@
+ `ifdef N8_RBF_110
+             8'd239: begin g_dout=do_239; g_doe=doe_239; end
+ `endif
++            mapper_id: begin g_dout=do_706; g_doe=doe_706; end
+             default: ;
+         endcase
+     end
+@@ -1164,9 +1181,10 @@
+     wire [7:0] f_doe  = ss_drive ? 8'hFF   : (ss_os && !ss_eep) ? 8'h00 : g_doe;
+ 
+     wire cpu_oe_now = cpu_rw && m2 && (f_doe != 8'd0);
+-    reg  cpu_oe_q1 = 1'b0, cpu_oe_q2 = 1'b0;
+-    always @(posedge clk) begin cpu_oe_q1 <= cpu_oe_now; cpu_oe_q2 <= cpu_oe_q1 && cpu_oe_now; end
+-    wire cpu_drive = cpu_oe_now && cpu_oe_q1 && cpu_oe_q2;
++    // third step: a read of the program at $DF00 to $DF3F looks like $5F00 to $5F3F until /ROMSEL falls
++    reg  cpu_oe_q1 = 1'b0, cpu_oe_q2 = 1'b0, cpu_oe_q3 = 1'b0;
++    always @(posedge clk) begin cpu_oe_q1 <= cpu_oe_now; cpu_oe_q2 <= cpu_oe_q1 && cpu_oe_now; cpu_oe_q3 <= cpu_oe_q2 && cpu_oe_now; end
++    wire cpu_drive = cpu_oe_now && cpu_oe_q1 && cpu_oe_q2 && cpu_oe_q3;
+ 
+     assign prg_oe_n = !cpu_rw || cpu_drive;
+     assign ram_oe_n = !cpu_rw || cpu_drive;
+@@ -1190,15 +1208,18 @@
+ `ifdef N8_RBF_105
+         if (!os_mode && mapper_id==253) begin g_ppudo = ppudo_559; g_ppudoe = ppudoe_559; end
+ `endif
++        if (!os_mode && mapper_id==mapper_id) begin g_ppudo = ppudo_706; g_ppudoe = ppudoe_706; end
+     end
+ `endif
+     wire ppu_drive=!mem_off && !ss_os && !ppu_rd_n && ppu_wr_n && (|g_ppudoe);
+-    assign chr_oe_n = ppu_rd_n || ppu_drive;
++    // side read, the chip reads picture memory for itself: only while /RD is high, never in the menu, and only while the transceiver is closed
++    wire side_on = side_ex && !os_mode && !mem_off && !ss_os && mapper_id==mapper_id && ppu_rd_n && ppu_wr_n && !ppu_a[13];
++    assign chr_oe_n = (ppu_rd_n && !(side_on && side_oe)) || ppu_drive;
+     assign chr_we_n = !s_chr_wr;
+ 
+     assign ciram_ce_n = !s_ciram_en || ppu_drive;
+     assign ciram_a10  = s_ciram_a10;
+-    assign ppu_ex     = s_ciram_en;
++    assign ppu_ex     = s_ciram_en || side_on;
+     assign ppu_dir    = ppu_rd_n;
+ 
+     assign cpu_irq_n = s_irq ? 1'b0 : 1'bz;
+@@ -1244,6 +1265,7 @@
+ `ifdef N8_RBF_109
+             8'd31:        begin snd_on = 1'b1; snd_level = snd_031; snd_chip = 3'd1;    end   // NSF con el FDS
+ `endif
++            mapper_id:     snd_on = 1'b1;
+ `ifdef N8_RBF_254
+             8'd254:       begin snd_on = 1'b1; snd_level = snd_254; snd_chip = 3'd1;    end
+ `endif
+@@ -1341,7 +1363,13 @@
+     always @(posedge clk) if (!ss_os) snd_level_q <= snd_level;
+     wire [9:0] snd_level_d = ss_os ? snd_level_q : snd_level;
+     wire snd_pwm;
+-    audio_dac dac (.clk(clk), .level(snd_level_d), .gain(snd_gain), .c_in(snd_cin), .c_out(snd_cout), .pwm(snd_pwm));
++    // NX-AUDIO: 16 wavetable voices, 512 bytes at $5400, write only (nx-audio/)
++    wire [8:0] sa; wire [7:0] sd; wire swe; wire [13:0] slv; reg srst = 1'b1; always @(posedge clk) srst <= os_mode;
++    snd_bus wt_bus (.clk(clk), .m2(m2), .sel(!os_mode && mapper_id == mapper_id && cpu_romsel_n && !map_rw && cpu_a[14:9] == 6'b101010), .cpu_a(cpu_a[8:0]), .cpu_d(cpu_d), .a(sa), .d(sd), .we(swe));
++    snd_wt #(.V(16), .VB(4), .MUL(1), .NOISE(1)) wt (.clk(clk), .rst(srst), .we(swe), .a(sa), .d(sd), .ext(6'd0), .out(slv), .strobe());
++    wire [13:0] wlev = slv;
++    reg [14:0] wacc = 15'd0; always @(posedge clk) wacc <= {1'b0, wacc[13:0]} + {1'b0, wlev};
++    assign snd_pwm = !wacc[14];
+     assign cpu_exp   = snd_on ? snd_pwm : 1'bz;
+     genvar gi;
+     generate
+--- a/hdl/tools/gen_qsf.py
++++ b/hdl/tools/gen_qsf.py
+@@ -30,6 +30,9 @@
+ out += [f'set_global_assignment -name VERILOG_MACRO "{m}=1"' for m in os.environ.get("N8_MACROS", "").split()]
+ out += [f'set_global_assignment -name VERILOG_MACRO "N8_RBF_{rbf}=1"',
+         "set_global_assignment -name SDC_FILE ../n8_nrom.sdc"]
++if rbf == "173":  # gentler edges on the eight picture data lines (else disturbances on /RD); the synchroniser of the sound registers must not take a memory block
++    out += [f'set_instance_assignment -name {n} {v} -to ppu_d[{i}]' for i in range(8) for n, v in (("CURRENT_STRENGTH_NEW", "8MA"), ("SLOW_SLEW_RATE", "ON"))]
++    out += ["set_global_assignment -name AUTO_SHIFT_REGISTER_RECOGNITION OFF"]
+ out += [f"set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to ppu_d[{i}]" for i in range(8)]
+ 
+ d = hdl / "quartus" / f"rbf{rbf}"

@@ -1,0 +1,14 @@
+// which signals sim/tb_page.cpp may reach.  SPDX-License-Identifier: GPL-3.0-or-later
+`verilator_config
+public_flat_rw -module "mapper_m19" -var "ready"
+public_flat_rw -module "mapper_m19" -var "bank"
+public_flat_rw -module "mapper_m19" -var "shown"
+public_flat_rw -module "mapper_m19" -var "job"
+public_flat_rd -module "mapper_m19" -var "fb"
+public_flat_rd -module "mapper_m19" -var "pend"
+public_flat_rd -module "mapper_m19" -var "tb"
+public_flat_rd -module "mapper_m19" -var "start"
+public_flat_rd -module "mapper_m19" -var "pb"
+public_flat_rd -module "mapper_m19" -var "tb1"
+public_flat_rd -module "mapper_m19" -var "on"
+public_flat_rd -module "mapper_m19" -var "zero"
