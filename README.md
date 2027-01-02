@@ -9,6 +9,16 @@ Directed and tested by djkaos81. Code, art, music and texts were made with Claud
 
 > **Warning, before you play:** the game has flashing light. Firing the pistol without a break lights up to three quarters of the screen two to three times a second. Hits turn the whole picture red for a moment, some rooms flicker, and close fireballs fill the screen with bright red. If you or somebody in your family has epilepsy, ask a doctor first. Stop at once if you feel dizzy or see strangely.
 
+## Features
+- **The whole shareware episode:** all nine maps, E1M1 to E1M9, with the secret level
+- **Full-screen 3D:** textured walls, floors and ceilings with about 30 new views a second, a little fewer in crowded fights
+- **No second CPU:** the NES runs the game itself, and the chip in the cartridge speeds up the 3D graphics
+- **Saved games:** six slots to save anywhere in a map, and an automatic save at the start of every map. They stay when the power is off
+- **New arrangements of the music** for 16 added voices, with recorded sound effects. Without expansion audio, the same pieces play on the console's own channels
+- **Six weapons and three difficulty settings**
+- **Two screen settings:** TV for a tube television, LCD/EMU for flat screens and emulators
+- **Builder for Windows, Linux and macOS:** a few clicks, with no Python or compiler to install
+
 ## Screenshots
 <p align="center">
 <img width="32%" alt="NES-colors_title-menu" src="https://github.com/user-attachments/assets/0add0f89-dcf4-47b7-8bc0-ea930dbb4dd6" />
