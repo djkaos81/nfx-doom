@@ -3,6 +3,8 @@ By djkaos81. Makes an NES cartridge file from **your own copy** of `DOOM1.WAD`, 
 
 <p align="center"><img width="500" alt="NFX Doom on a television, played on an original NES" src="pictures/on-a-real-nes.jpg" /><br /><em>Filmed from the TV: an original NES with an original EverDrive N8</em></p>
 
+<p align="center"><strong>▶ <a href="https://www.youtube.com/watch?v=Pn4c4iMAUBw">Watch the video on YouTube</a></strong></p>
+
 Directed and tested by djkaos81. Code, art, music and texts were made with Claude, an AI by Anthropic.
 
 **There is no game data here**, and I do not offer a finished cartridge file. The file you make holds data from your WAD: keep it for yourself, the license of the WAD does not allow to pass it on.
