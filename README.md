@@ -1,6 +1,8 @@
 # NFX Doom
 By djkaos81. Makes an NES cartridge file from **your own copy** of `DOOM1.WAD`, the free shareware version 1.9. The file runs on an original NES with an **original EverDrive N8** and my chip NX-FPS, or in my emulator.
 
+<p align="center"><img width="500" alt="NFX Doom on a television, played on an original NES" src="pictures/on-a-real-nes.jpg" /><br /><em>Filmed from the TV: an original NES with an original EverDrive N8</em></p>
+
 Directed and tested by djkaos81. Code, art, music and texts were made with Claude, an AI by Anthropic.
 
 **There is no game data here**, and I do not offer a finished cartridge file. The file you make holds data from your WAD: keep it for yourself, the license of the WAD does not allow to pass it on.
@@ -8,7 +10,17 @@ Directed and tested by djkaos81. Code, art, music and texts were made with Claud
 > **Warning, before you play:** the game has flashing light. Firing the pistol without a break lights up to three quarters of the screen two to three times a second. Hits turn the whole picture red for a moment, some rooms flicker, and close fireballs fill the screen with bright red. If you or somebody in your family has epilepsy, ask a doctor first. Stop at once if you feel dizzy or see strangely.
 
 ## Screenshots
-<img width="500" alt="NES-colors_title-menu" src="https://github.com/user-attachments/assets/0add0f89-dcf4-47b7-8bc0-ea930dbb4dd6" /> <img width="500" alt="NES-colors_E1M1-hangar" src="https://github.com/user-attachments/assets/600d2772-e035-412c-9421-10e817ececf3" />
+<p align="center">
+<img width="32%" alt="NES-colors_title-menu" src="https://github.com/user-attachments/assets/0add0f89-dcf4-47b7-8bc0-ea930dbb4dd6" />
+<img width="32%" alt="NES-colors_E1M1-hangar" src="https://github.com/user-attachments/assets/600d2772-e035-412c-9421-10e817ececf3" />
+<a href="pictures/E1M2-nuclear-plant.png"><img width="32%" alt="E1M2: Nuclear Plant" src="pictures/E1M2-nuclear-plant.png" /></a>
+<a href="pictures/E1M3-toxin-refinery.png"><img width="32%" alt="E1M3: Toxin Refinery" src="pictures/E1M3-toxin-refinery.png" /></a>
+<a href="pictures/E1M6-central-processing.png"><img width="32%" alt="E1M6: Central Processing" src="pictures/E1M6-central-processing.png" /></a>
+<a href="pictures/E1M7-computer-station.png"><img width="32%" alt="E1M7: Computer Station" src="pictures/E1M7-computer-station.png" /></a>
+<a href="pictures/E1M8-phobos-anomaly.png"><img width="32%" alt="E1M8: Phobos Anomaly" src="pictures/E1M8-phobos-anomaly.png" /></a>
+<a href="pictures/E1M9-military-base.png"><img width="32%" alt="E1M9: Military Base" src="pictures/E1M9-military-base.png" /></a>
+</p>
+<p align="center"><em>The title menu, E1M1, E1M2, E1M3, E1M6, E1M7, E1M8 and E1M9, recorded in an emulator. The artwork of DOOM belongs to id Software and is not under the licenses of this repository. Click a picture to enlarge it.</em></p>
 
 ## Make the cartridge file
 Download the WAD Cartridge Builder for Windows, macOS or Linux from this repository's releases, unpack it, start it and choose your `DOOM1.WAD`. How it works, controls for saving, known limits: [builder/README.md](builder/README.md). The macOS builder was never started on a Mac.
